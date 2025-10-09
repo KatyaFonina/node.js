@@ -14,7 +14,7 @@ console.log(`загаданное число: ${secretNumber}`)
 const client = zmq.socket('req')
 client.connect('tcp://localhost:60125')
 
-client.send(JSON.stringify({ range: `${min}-${max}` }))
+client.send(JSON.stringify({ range: ${min}-${max} }))
 
 client.on('message', data => {
     const msg = JSON.parse(data)
@@ -27,10 +27,10 @@ client.on('message', data => {
         client.close()
         process.exit(0)
     } else if (guess < secretNumber) {
-        console.log(`число больше`)
+        console.log('число больше')
         client.send(JSON.stringify({ hint: 'more' }))
     } else {
-        console.log(`число меньше`)
+        console.log('число меньше')
         client.send(JSON.stringify({ hint: 'less' }))
     }
 })
